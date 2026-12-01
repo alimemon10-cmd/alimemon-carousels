@@ -81,7 +81,7 @@ h1 em{font-style:normal;color:#D9AE57;display:block}
 .sw{flex:1;border-radius:18px;padding:22px 20px;font-size:27px;font-weight:700;line-height:1.3}
 .sw small{display:block;font-weight:500;font-size:24px;margin-top:8px;opacity:.9}
 .units{margin-top:40px}
-.units .u{display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.06);border:1px solid rgba(217,174,87,.35);border-radius:22px;padding:42px 34px;margin-bottom:30px}
+.units .u{display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.06);border:1px solid rgba(217,174,87,.35);border-radius:22px;padding:22px 30px;margin-bottom:18px}
 .units .u .k{font-size:34px;font-weight:700;line-height:1.2}
 .units .u .k small{display:block;font-size:25px;color:#c9d1db;font-weight:500;margin-top:6px}
 .units .u .p{text-align:right;font-size:22px;font-weight:700;letter-spacing:1px;color:#c9d1db}
@@ -100,6 +100,12 @@ h1 em{font-style:normal;color:#D9AE57;display:block}
 .badge b{font-family:'Playfair Display';font-size:96px;line-height:1}
 .chs{position:absolute;top:140px;right:70px;width:440px;height:440px;border-radius:50%;border:9px solid #D9AE57;background:url(HS) center/cover;box-shadow:0 10px 40px rgba(0,0,0,.45)}
 .chs.ph{background:#24364a;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display';font-size:140px;color:#D9AE57}
+.pbg{position:absolute;left:0;right:0;top:0;height:1020px;background-size:cover;background-position:center}
+.pveil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,28,41,.85) 0%,rgba(18,28,41,0) 16%,rgba(18,28,41,0) 40%,rgba(18,28,41,.8) 58%,#121c29 74%)}
+.hero{width:920px;border-radius:26px;display:block;object-fit:cover;box-shadow:0 14px 40px rgba(0,0,0,.45);border:2px solid rgba(217,174,87,.5)}
+.tagrow{display:flex;gap:16px;margin-top:26px;flex-wrap:wrap}
+.tagrow span{border:2px solid #D9AE57;border-radius:40px;padding:10px 22px;font-size:25px;font-weight:700;color:#fff}
+.tagrow span.f{background:#D9AE57;color:#1b2838}
 .note{margin-top:26px;font-size:25px;color:#aab5c2;font-weight:500;line-height:1.4}
 """
 
@@ -112,9 +118,13 @@ def esc(s):
     return html.escape(s, quote=False)
 
 
-def page(inner, bgsvg, i, n, cover=False, last=False, hs=None):
-    bg = f'<div class="bg">{bgsvg}</div>' if cover else f'<div class="bg blur">{bgsvg}</div>'
-    veil = '<div class="cveil"></div>' if cover else '<div class="veil"></div>'
+def page(inner, bgsvg, i, n, cover=False, last=False, hs=None, photo=None):
+    if photo:
+        bg = f'<div class="pbg" style="background-image:url({photo})"></div>'
+        veil = '<div class="pveil"></div>'
+    else:
+        bg = f'<div class="bg">{bgsvg}</div>' if cover else f'<div class="bg blur">{bgsvg}</div>'
+        veil = '<div class="cveil"></div>' if cover else '<div class="veil"></div>'
     swipe = "" if last else '<div class="swipe">SWIPE &rarr;</div>'
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{FONTS}{CSS.replace('HS', hs or HEADSHOT)}</style></head>
 <body><div class="s">{bg}{veil}
@@ -123,8 +133,16 @@ def page(inner, bgsvg, i, n, cover=False, last=False, hs=None):
 <div class="foot"><div class="dots">{dots(i,n)}</div>{swipe}</div></div></body></html>"""
 
 
+def img(rel):
+    return b64(A / rel, "image/jpeg")
+
+
 def render_slide(sl):
     t = sl["t"]
+    if t == "photo":
+        tags = "".join(f'<span class="{"f" if k == 0 else ""}">{esc(x)}</span>' for k, x in enumerate(sl.get("tags", [])))
+        lis = "".join(f"<li>{esc(b)}</li>" for b in sl["bullets"])
+        return f'<div class="body" style="top:150px"><img class="hero" style="height:{sl.get("h",400)}px" src="{img(sl["img"])}"><div class="lab">{esc(sl["label"])}</div><h2>{esc(sl["head"])}</h2><div class="tagrow">{tags}</div><ul style="margin-top:26px">{lis}</ul></div>'
     if t == "cover":
         extra = ""
         if sl.get("badge"):
@@ -170,7 +188,8 @@ def render_slide(sl):
     if t == "units":
         rows = "".join(f'<div class="u"><div class="k">{esc(k)}<small>{esc(sz)}</small></div><div class="p">{esc(pl)}<b>{esc(pr)}</b></div></div>' for k, sz, pl, pr in sl["rows"])
         note = f'<div class="note">{esc(sl["note"])}</div>' if sl.get("note") else ""
-        return f'<div class="body" style="top:150px"><div class="lab" style="margin-top:0">{esc(sl["label"])}</div><h2>{esc(sl["head"])}</h2><div class="units">{rows}</div>{note}</div>'
+        hero = f'<img class="hero" style="height:{sl.get("h",300)}px;margin-bottom:34px" src="{img(sl["img"])}">' if sl.get("img") else ""
+        return f'<div class="body" style="top:150px">{hero}<div class="lab" style="margin-top:0">{esc(sl["label"])}</div><h2>{esc(sl["head"])}</h2><div class="units">{rows}</div>{note}</div>'
     if t == "close":
         ph = sl.get("placeholder")
         hsdiv = '<div class="hs ph">AM</div>' if ph else '<div class="hs"></div>'
@@ -195,7 +214,7 @@ def main():
                 hs = b64(hp, "image/png" if hp.suffix == ".png" else "image/jpeg") if hp.exists() else None
             n = len(d["slides"]); imgs = []
             for i, sl in enumerate(d["slides"]):
-                htm = page(render_slide(dict(sl, placeholder=(sl["t"] in ("close", "cover") and d.get("headshot") and hs is None))), bgsvg, i, n, cover=sl["t"] == "cover", last=i == n - 1, hs=hs)
+                htm = page(render_slide(dict(sl, placeholder=(sl["t"] in ("close", "cover") and d.get("headshot") and hs is None))), bgsvg, i, n, cover=sl["t"] == "cover", last=i == n - 1, hs=hs, photo=img(sl["bgimg"]) if sl.get("bgimg") else None)
                 pg.set_content(htm); pg.wait_for_timeout(150)
                 png = pg.screenshot(type="png")
                 im = Image.open(io.BytesIO(png)).convert("RGB")

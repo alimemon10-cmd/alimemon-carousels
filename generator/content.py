@@ -282,13 +282,12 @@ D.append(dict(day=20, date="2026-12-04", folder="day20", art="difc", slides=[
     linkedin_caption="DIFC passed 10,000 active companies in H1 2026, and in January Sheikh Mohammed bin Rashid launched its next chapter: Zabeel District, an AED 100bn+, 17.7M sq ft expansion with room for 42,000+ companies and 125,000+ workers.\n\nPhase 1 (about AED 20bn) is due in 2029-30, with an AI Campus, a much larger DIFC Academy, hotels and homes. The first residential launch, The Residences (463 homes), sold out on launch day.\n\nDubai's two financial centres are expanding at the same time. That says a lot about where demand is heading."))
 
 D.append(dict(day=18, date="2026-12-02", folder="day18b", art="grounds", headshot="headshot_grounds.jpg", slides=[
-    {"t": "cover", "badge": "5%", "tag": "NEW LAUNCH · ALDAR", "title": "Book an Aldar townhouse for", "gold": "AED 132,500", "sub": "The Grounds, Dubai: 5% down on 3BR townhouses from AED 2.65M."},
-    {"t": "stat", "num": "43M", "label": "Sq ft masterplan", "head": "Dubai's first vitality community", "bullets": [
-        "By Aldar and Dubai Holding, next to Dubai Silicon Oasis.",
-        "Where Sheikh Mohammed Bin Zayed Rd meets Dubai–Al Ain Rd.",
-        "7.3M+ sq ft of parks, 18 km walking and 12 km cycling trails.",
-        "Metro Blue Line station at Silicon Oasis, due in 2029."]},
-    {"t": "units", "label": "Phase 1 homes", "head": "Types, sizes and prices", "rows": [
+    {"t": "cover", "bgimg": "grounds/masterplan.jpg", "badge": "5%", "tag": "NEW LAUNCH · ALDAR", "title": "Book an Aldar townhouse for", "gold": "AED 132,500", "sub": "The Grounds, Dubai: 5% down on 3BR townhouses from AED 2.65M."},
+    {"t": "photo", "img": "grounds/park.jpg", "h": 460, "label": "Location", "head": "Next to Dubai Silicon Oasis", "tags": ["Blue Line metro \u00b7 2029", "43M sq ft masterplan"], "bullets": [
+        "Dubai's first vitality community, by Aldar and Dubai Holding.",
+        "Where Sheikh Mohammed Bin Zayed Rd meets Dubai\u2013Al Ain Rd.",
+        "7.3M+ sq ft of parks, 18 km walking and 12 km cycling trails."]},
+    {"t": "units", "img": "grounds/street.jpg", "h": 300, "label": "Phase 1 homes", "head": "Pick your home", "rows": [
         ("3BR townhouse", "Avg. 2,121 sq ft", "FROM AED", "2.65M"),
         ("4BR townhouse", "Avg. 2,642 sq ft", "FROM AED", "3.4M"),
         ("4BR twin villa", "Avg. 3,232 sq ft", "FROM AED", "4.5M"),

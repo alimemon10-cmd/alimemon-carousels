@@ -888,6 +888,7 @@
   "slides": [
    {
     "t": "cover",
+    "bgimg": "grounds/masterplan.jpg",
     "badge": "5%",
     "tag": "NEW LAUNCH · ALDAR",
     "title": "Book an Aldar townhouse for",
@@ -895,21 +896,27 @@
     "sub": "The Grounds, Dubai: 5% down on 3BR townhouses from AED 2.65M."
    },
    {
-    "t": "stat",
-    "num": "43M",
-    "label": "Sq ft masterplan",
-    "head": "Dubai's first vitality community",
+    "t": "photo",
+    "img": "grounds/park.jpg",
+    "h": 460,
+    "label": "Location",
+    "head": "Next to Dubai Silicon Oasis",
+    "tags": [
+     "Blue Line metro · 2029",
+     "43M sq ft masterplan"
+    ],
     "bullets": [
-     "By Aldar and Dubai Holding, next to Dubai Silicon Oasis.",
+     "Dubai's first vitality community, by Aldar and Dubai Holding.",
      "Where Sheikh Mohammed Bin Zayed Rd meets Dubai–Al Ain Rd.",
-     "7.3M+ sq ft of parks, 18 km walking and 12 km cycling trails.",
-     "Metro Blue Line station at Silicon Oasis, due in 2029."
+     "7.3M+ sq ft of parks, 18 km walking and 12 km cycling trails."
     ]
    },
    {
     "t": "units",
+    "img": "grounds/street.jpg",
+    "h": 300,
     "label": "Phase 1 homes",
-    "head": "Types, sizes and prices",
+    "head": "Pick your home",
     "rows": [
      [
       "3BR townhouse",
