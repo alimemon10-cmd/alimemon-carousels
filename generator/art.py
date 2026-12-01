@@ -138,6 +138,27 @@ def cover(kind):
 {skyline(880, seed=23, color="#16222f", h=1.3)}
 <g transform="translate(390,250)"><rect x="0" y="120" width="300" height="520" fill="#0f1925" stroke="{GOLD}" stroke-width="3"/><rect x="60" y="0" width="180" height="160" fill="none" stroke="{GOLD}" stroke-width="8"/><rect x="100" y="160" width="100" height="480" fill="#0b131d"/></g>
 <path d="M0 880 Q 540 840 1080 880 V1350 H0Z" fill="#0e1824"/>''')
+    if kind == "grounds":
+        import random
+        r = random.Random(42)
+        trees = "".join(
+            f'<g transform="translate({x},{y})"><rect x="-4" y="0" width="8" height="{int(s*.9)}" fill="#0d1620"/><circle cx="0" cy="0" r="{s}" fill="{c}"/></g>'
+            for x, y, s, c in [(r.randint(0, 1080), r.randint(585, 650), r.randint(26, 48), r.choice(["#1f4a3a", "#245542", "#1a3f31"])) for _ in range(26)])
+        homes = []
+        x = -20
+        while x < 1100:
+            w = r.choice([120, 130, 140]); hh = r.choice([150, 170, 190])
+            y = 560 - hh
+            win = "".join(f'<rect x="{x+16+k*(w-32)//2}" y="{y+30}" width="{(w-48)//2}" height="44" fill="{GOLD}" opacity="{r.uniform(.45,.85):.2f}"/>' for k in range(2))
+            win += f'<rect x="{x+16}" y="{y+96}" width="{w-32}" height="40" fill="{GOLD}" opacity="{r.uniform(.3,.6):.2f}"/>'
+            homes.append(f'<rect x="{x}" y="{y}" width="{w}" height="{hh}" fill="#16222f" stroke="#0c141e" stroke-width="4"/><rect x="{x-6}" y="{y-10}" width="{w+12}" height="12" fill="#0f1824"/>{win}')
+            x += w + 4
+        return svg(f'''<circle cx="760" cy="250" r="360" fill="url(#sun)"/>
+{"".join(homes)}
+<path d="M0 560 H1080 V1350 H0Z" fill="#11261e"/>
+<path d="M-20 760 C 300 700, 600 640, 1100 620" stroke="{GOLD}" stroke-width="10" fill="none" stroke-linecap="round" opacity=".8"/>
+<path d="M-20 800 C 260 740, 600 680, 1100 660" stroke="{GOLD}" stroke-width="3" fill="none" stroke-dasharray="14 14" opacity=".5"/>
+{trees}''')
     raise ValueError(kind)
 
 

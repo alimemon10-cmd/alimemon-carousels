@@ -80,6 +80,26 @@ h1 em{font-style:normal;color:#D9AE57;display:block}
 .flagbig{margin-top:40px;display:flex;gap:30px;align-items:stretch}
 .sw{flex:1;border-radius:18px;padding:22px 20px;font-size:27px;font-weight:700;line-height:1.3}
 .sw small{display:block;font-weight:500;font-size:24px;margin-top:8px;opacity:.9}
+.units{margin-top:40px}
+.units .u{display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.06);border:1px solid rgba(217,174,87,.35);border-radius:22px;padding:42px 34px;margin-bottom:30px}
+.units .u .k{font-size:34px;font-weight:700;line-height:1.2}
+.units .u .k small{display:block;font-size:25px;color:#c9d1db;font-weight:500;margin-top:6px}
+.units .u .p{text-align:right;font-size:22px;font-weight:700;letter-spacing:1px;color:#c9d1db}
+.units .u .p b{display:block;font-family:'Playfair Display';color:#D9AE57;font-size:46px;letter-spacing:0;line-height:1.1}
+.hs.ph{background:#24364a;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display';font-size:150px;color:#D9AE57}
+.pay{margin-top:40px}
+.pay{margin-top:28px}.pay .r{display:flex;align-items:center;border:2px solid #D9AE57;border-radius:24px;padding:22px 32px;margin-bottom:18px}
+.pay h3{font-size:36px;font-weight:800;margin-top:44px}
+.pay .r.hi{background:#D9AE57;color:#1b2838}
+.pay .r .pc{font-family:'Playfair Display';font-weight:700;font-size:64px;width:170px;line-height:1;color:#D9AE57}
+.pay .r.hi .pc{color:#1b2838}
+.pay .r .w{flex:1;font-size:23px;font-weight:800;letter-spacing:1px}
+.pay .r .a{font-size:38px;font-weight:800}
+.badge{position:absolute;top:150px;left:80px;width:230px;height:230px;border-radius:50%;background:#D9AE57;color:#1b2838;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 40px rgba(0,0,0,.4);z-index:3}
+.badge small{font-size:24px;font-weight:800;letter-spacing:2px}
+.badge b{font-family:'Playfair Display';font-size:96px;line-height:1}
+.chs{position:absolute;top:140px;right:70px;width:440px;height:440px;border-radius:50%;border:9px solid #D9AE57;background:url(HS) center/cover;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.chs.ph{background:#24364a;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display';font-size:140px;color:#D9AE57}
 .note{margin-top:26px;font-size:25px;color:#aab5c2;font-weight:500;line-height:1.4}
 """
 
@@ -92,11 +112,11 @@ def esc(s):
     return html.escape(s, quote=False)
 
 
-def page(inner, bgsvg, i, n, cover=False, last=False):
+def page(inner, bgsvg, i, n, cover=False, last=False, hs=None):
     bg = f'<div class="bg">{bgsvg}</div>' if cover else f'<div class="bg blur">{bgsvg}</div>'
     veil = '<div class="cveil"></div>' if cover else '<div class="veil"></div>'
     swipe = "" if last else '<div class="swipe">SWIPE &rarr;</div>'
-    return f"""<!doctype html><html><head><meta charset="utf-8"><style>{FONTS}{CSS.replace('HS', HEADSHOT)}</style></head>
+    return f"""<!doctype html><html><head><meta charset="utf-8"><style>{FONTS}{CSS.replace('HS', hs or HEADSHOT)}</style></head>
 <body><div class="s">{bg}{veil}
 <div class="top"><span class="h">@ALIMEMON_REALESTATE</span><span class="n">{i+1}/{n}</span></div>
 {inner}
@@ -106,7 +126,11 @@ def page(inner, bgsvg, i, n, cover=False, last=False):
 def render_slide(sl):
     t = sl["t"]
     if t == "cover":
-        return f'<div class="cov"><span class="pill">{esc(sl["tag"])}</span><h1>{esc(sl["title"])}<em>{esc(sl["gold"])}</em></h1><div class="sub">{esc(sl["sub"])}</div></div>'
+        extra = ""
+        if sl.get("badge"):
+            ph = sl.get("placeholder")
+            extra = f'<div class="badge"><small>ONLY</small><b>{esc(sl["badge"])}</b><small>DOWN</small></div>' + ('<div class="chs ph">AM</div>' if ph else '<div class="chs"></div>')
+        return extra + f'<div class="cov"><span class="pill">{esc(sl["tag"])}</span><h1>{esc(sl["title"])}<em>{esc(sl["gold"])}</em></h1><div class="sub">{esc(sl["sub"])}</div></div>'
     if t == "stat":
         cls = "num sm" if len(sl["num"]) > 5 else "num"
         lis = "".join(f"<li>{esc(b)}</li>" for b in sl["bullets"])
@@ -138,8 +162,19 @@ def render_slide(sl):
     if t == "list":
         lis = "".join(f"<li>{esc(b)}</li>" for b in sl["bullets"])
         return f'<div class="body"><div class="lab" style="margin-top:0">{esc(sl["label"])}</div><h2>{esc(sl["head"])}</h2><ul style="margin-top:40px">{lis}</ul></div>'
+    if t == "pay":
+        mk = lambda rr: "".join(f'<div class="r{" hi" if k == 0 else ""}"><div class="pc">{esc(pc)}</div><div class="w">{esc(w)}</div><div class="a">{esc(a)}</div></div>' for k, (pc, w, a) in enumerate(rr))
+        rows = mk(sl["rows"]) + (f'<h3>{esc(sl["head2"])}</h3><div class="pay">{mk(sl["rows2"])}</div>' if sl.get("rows2") else "")
+        note = f'<div class="note">{esc(sl["note"])}</div>' if sl.get("note") else ""
+        return f'<div class="body" style="top:150px"><div class="lab" style="margin-top:0">{esc(sl["label"])}</div><h2>{esc(sl["head"])}</h2><div class="pay">{rows}</div>{note}</div>'
+    if t == "units":
+        rows = "".join(f'<div class="u"><div class="k">{esc(k)}<small>{esc(sz)}</small></div><div class="p">{esc(pl)}<b>{esc(pr)}</b></div></div>' for k, sz, pl, pr in sl["rows"])
+        note = f'<div class="note">{esc(sl["note"])}</div>' if sl.get("note") else ""
+        return f'<div class="body" style="top:150px"><div class="lab" style="margin-top:0">{esc(sl["label"])}</div><h2>{esc(sl["head"])}</h2><div class="units">{rows}</div>{note}</div>'
     if t == "close":
-        return f'''<div class="close"><div class="hs"></div><div class="nm">Ali Memon</div><div class="role">LUXURY PROPERTY CONSULTANT &middot; DUBAI</div>
+        ph = sl.get("placeholder")
+        hsdiv = '<div class="hs ph">AM</div>' if ph else '<div class="hs"></div>'
+        return f'''<div class="close">{hsdiv}<div class="nm">Ali Memon</div><div class="role">LUXURY PROPERTY CONSULTANT &middot; DUBAI</div>
 <div class="ct">{esc(sl["text"])}</div><div class="btn">{esc(sl["btn"])}</div><div class="contact">+971 56 387 0124 &nbsp;&middot;&nbsp; alimemonrealestate.com</div></div>'''
     raise ValueError(t)
 
@@ -154,9 +189,13 @@ def main():
                 continue
             folder = OUT / d["folder"]; folder.mkdir(exist_ok=True)
             bgsvg = art.cover(d["art"])
+            hs = None
+            if d.get("headshot"):
+                hp = A / d["headshot"]
+                hs = b64(hp, "image/png" if hp.suffix == ".png" else "image/jpeg") if hp.exists() else None
             n = len(d["slides"]); imgs = []
             for i, sl in enumerate(d["slides"]):
-                htm = page(render_slide(sl), bgsvg, i, n, cover=sl["t"] == "cover", last=i == n - 1)
+                htm = page(render_slide(dict(sl, placeholder=(sl["t"] in ("close", "cover") and d.get("headshot") and hs is None))), bgsvg, i, n, cover=sl["t"] == "cover", last=i == n - 1, hs=hs)
                 pg.set_content(htm); pg.wait_for_timeout(150)
                 png = pg.screenshot(type="png")
                 im = Image.open(io.BytesIO(png)).convert("RGB")

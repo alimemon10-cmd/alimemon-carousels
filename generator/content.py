@@ -281,6 +281,34 @@ D.append(dict(day=20, date="2026-12-04", folder="day20", art="difc", slides=[
     caption="DIFC 2.0: the AED 100bn Zabeel District 🏦 17.7M sq ft, room for 125,000+ workers, and its first homes sold out at launch.\n\nSave it and share it with someone who works in DIFC.\n\nDM \"DIFC\" for early access to launches nearby.\n\n#DIFC #ZabeelDistrict #DubaiRealEstate #Dubai #DubaiProperty",
     linkedin_caption="DIFC passed 10,000 active companies in H1 2026, and in January Sheikh Mohammed bin Rashid launched its next chapter: Zabeel District, an AED 100bn+, 17.7M sq ft expansion with room for 42,000+ companies and 125,000+ workers.\n\nPhase 1 (about AED 20bn) is due in 2029-30, with an AI Campus, a much larger DIFC Academy, hotels and homes. The first residential launch, The Residences (463 homes), sold out on launch day.\n\nDubai's two financial centres are expanding at the same time. That says a lot about where demand is heading."))
 
+D.append(dict(day=18, date="2026-12-02", folder="day18b", art="grounds", headshot="headshot_grounds.jpg", slides=[
+    {"t": "cover", "badge": "5%", "tag": "NEW LAUNCH · ALDAR", "title": "Book an Aldar townhouse for", "gold": "AED 132,500", "sub": "The Grounds, Dubai: 5% down on 3BR townhouses from AED 2.65M."},
+    {"t": "stat", "num": "43M", "label": "Sq ft masterplan", "head": "Dubai's first vitality community", "bullets": [
+        "By Aldar and Dubai Holding, next to Dubai Silicon Oasis.",
+        "Where Sheikh Mohammed Bin Zayed Rd meets Dubai–Al Ain Rd.",
+        "7.3M+ sq ft of parks, 18 km walking and 12 km cycling trails.",
+        "Metro Blue Line station at Silicon Oasis, due in 2029."]},
+    {"t": "units", "label": "Phase 1 homes", "head": "Types, sizes and prices", "rows": [
+        ("3BR townhouse", "Avg. 2,121 sq ft", "FROM AED", "2.65M"),
+        ("4BR townhouse", "Avg. 2,642 sq ft", "FROM AED", "3.4M"),
+        ("4BR twin villa", "Avg. 3,232 sq ft", "FROM AED", "4.5M"),
+        ("3 & 4BR villas", "Avg. 3,039–3,553 sq ft", "AVG. AED", "4.2–5M"),
+    ], "note": "Launch figures, built-up areas. Prices and availability subject to change."},
+    {"t": "pay", "label": "Payment breakdown", "head": "3BR townhouse \u00b7 AED 2.65M", "rows": [
+        ("5%", "TO BOOK", "AED 132,500"),
+        ("55%", "DURING CONSTRUCTION", "AED 1,457,500"),
+        ("40%", "ON HANDOVER", "AED 1,060,000"),
+    ], "head2": "4BR townhouse \u00b7 AED 3.4M", "rows2": [
+        ("5%", "TO BOOK", "AED 170,000"),
+        ("55%", "DURING CONSTRUCTION", "AED 1,870,000"),
+        ("40%", "ON HANDOVER", "AED 1,360,000"),
+    ], "note": "Limited units in Phase 1."},
+    close("The best plots go first at an Aldar launch. Get the floor plans and price list before they do.", 'DM "GROUNDS" FOR THE PRICE LIST'),
+],
+    caption="Book an Aldar townhouse in Dubai for AED 132,500 \U0001f3e1 The Grounds by Aldar and Dubai Holding: 3BR townhouses from AED 2.65M with 5% down, next to Dubai Silicon Oasis.\n\n3 & 4BR townhouses, twin villas and villas in Dubai's first vitality community, with 7.3M+ sq ft of parks.\n\nDM \"GROUNDS\" for floor plans and the price list.\n\n#TheGrounds #Aldar #DubaiHolding #DubaiRealEstate #OffPlanDubai",
+    linkedin_caption="Aldar and Dubai Holding have launched The Grounds, a 43M sq ft master community next to Dubai Silicon Oasis that they're calling Dubai's first vitality community.\n\nPhase 1 has 3 and 4 bedroom townhouses, twin villas and standalone villas. 3BR townhouses start from AED 2.65M, with 5% to book (AED 132,500), 55% during construction and 40% on handover. The community plans 7.3M+ sq ft of parks, 30 km of walking and cycling trails, and sits near the Metro Blue Line station due in 2029.\n\nHappy to share floor plans and the price list with anyone looking at it.",
+    extra=True))
+
 for d in D:
     d["slides_count"] = len(d["slides"])
 Path(__file__).with_name("content.json").write_text(json.dumps(D, ensure_ascii=False, indent=1))
